@@ -1,0 +1,11 @@
+{
+  "name": "gemini-chat-workspace",
+  "version": "1.0.0",
+  "description": "Workspace for Gemini Chat project",
+  "scripts": {
+    "start": "npm start --prefix gemini-chat",
+    "build": "npm run build --prefix gemini-chat",
+    "test": "npm test --prefix gemini-chat -- --watch=false"
+  },
+  "private": true
+}

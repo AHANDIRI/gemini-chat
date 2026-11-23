@@ -1,0 +1,29 @@
+# Node & Dependencies
+node_modules/
+**/node_modules/
+
+# Build outputs
+dist/
+**/dist/
+.angular/
+**/.angular/
+
+# Environment files with sensitive API keys
+src/environments/environment.ts
+src/environments/environment.development.ts
+**/src/environments/environment.ts
+**/src/environments/environment.development.ts
+**/src/environments/environment.*.ts
+!**/src/environments/environment.example.ts
+*.env
+.env*
+
+# IDE and OS
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+.idea/
+.DS_Store
+Thumbs.db
