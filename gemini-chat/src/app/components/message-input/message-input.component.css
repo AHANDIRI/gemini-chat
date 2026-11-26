@@ -1,0 +1,30 @@
+.textarea-wrapper {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+}
+
+textarea {
+  flex: 1;
+  resize: none;
+  max-height: 160px;
+}
+
+.send-btn {
+  background-color: #0066cc;
+  border-color: #0055aa;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 7px 10px;
+}
+
+.send-btn:hover:not(:disabled) {
+  background-color: #0055aa;
+}
+
+.send-icon {
+  width: 16px;
+  height: 16px;
+}

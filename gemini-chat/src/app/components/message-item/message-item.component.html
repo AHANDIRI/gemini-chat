@@ -1,0 +1,56 @@
+<div
+  class="message-row"
+  [class.user-message]="message().role === 'user'"
+  [class.model-message]="message().role === 'model'"
+>
+  <div class="message-container">
+    <div class="message-body">
+      <div class="message-header">
+        <span class="sender-name">
+          {{ message().role === 'user' ? 'Vous' : 'Gemini' }}
+        </span>
+        <span class="message-time">
+          {{ message().timestamp | date:'HH:mm' }}
+        </span>
+
+        @if (message().role === 'user' && canEdit() && !isEditing()) {
+          <button
+            type="button"
+            class="btn-edit"
+            (click)="startEditing()"
+            title="Modifier et renvoyer le message"
+          >
+            Modifier
+          </button>
+        }
+      </div>
+
+      @if (!isEditing()) {
+        <div
+          class="message-content markdown-body"
+          [innerHTML]="renderedHtml()"
+          (click)="onContentClick($event)"
+        ></div>
+      } @else {
+        <div class="edit-box">
+          <textarea
+            class="edit-textarea"
+            rows="3"
+            [ngModel]="editText()"
+            (ngModelChange)="editText.set($event)"
+            (keydown)="onKeyDown($event)"
+            autofocus
+          ></textarea>
+          <div class="edit-actions">
+            <button type="button" class="btn-resend" (click)="saveEdit()">
+              Enregistrer et renvoyer
+            </button>
+            <button type="button" class="btn-cancel" (click)="cancelEditing()">
+              Annuler
+            </button>
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+</div>

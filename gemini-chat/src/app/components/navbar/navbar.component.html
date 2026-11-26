@@ -1,0 +1,30 @@
+<header class="navbar">
+  <div class="nav-brand">
+    <a routerLink="/" class="brand-link">
+      <span class="brand-title">Gemini Chat</span>
+    </a>
+  </div>
+
+  @if (username()) {
+    <nav class="nav-links">
+      <a routerLink="/conversations" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }" class="nav-item">
+        Mes conversations
+      </a>
+    </nav>
+
+    <div class="nav-user">
+      <button type="button" (click)="openSettings.emit()">
+        Clé API
+      </button>
+
+      <div class="user-info">
+        <span class="user-avatar">{{ username()?.charAt(0)?.toUpperCase() }}</span>
+        <span class="user-name">{{ username() }}</span>
+      </div>
+
+      <button type="button" class="btn-change-user" (click)="changeUser.emit()" title="Changer d'utilisateur">
+        Changer
+      </button>
+    </div>
+  }
+</header>

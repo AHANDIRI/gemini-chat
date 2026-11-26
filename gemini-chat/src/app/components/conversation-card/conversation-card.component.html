@@ -1,0 +1,46 @@
+<div class="card" (click)="onCardClick()">
+  <div class="card-content">
+    @if (!isEditing()) {
+      <div class="title-row">
+        <h3 class="card-title">{{ conversation().title }}</h3>
+        <div class="card-actions">
+          <button
+            type="button"
+            class="action-btn rename-btn"
+            (click)="startEditing($event)"
+            title="Renommer la conversation"
+          >
+            Renommer
+          </button>
+          <button
+            type="button"
+            class="action-btn delete-btn"
+            (click)="onDelete($event)"
+            title="Supprimer la conversation"
+          >
+            Supprimer
+          </button>
+        </div>
+      </div>
+    } @else {
+      <div class="edit-row" (click)="$event.stopPropagation()">
+        <input
+          type="text"
+          class="rename-input"
+          [ngModel]="editTitle()"
+          (ngModelChange)="editTitle.set($event)"
+          (keydown.enter)="saveRename($event)"
+          (keydown.escape)="cancelRename($event)"
+          autofocus
+        />
+        <button type="button" class="btn-save" (click)="saveRename($event)">Valider</button>
+        <button type="button" class="btn-cancel" (click)="cancelRename($event)">Annuler</button>
+      </div>
+    }
+
+    <div class="card-footer">
+      <span class="meta-date">Créée le {{ conversation().createdAt | date:'dd/MM/yyyy à HH:mm' }}</span>
+      <span class="meta-count">{{ conversation().messages.length }} message(s)</span>
+    </div>
+  </div>
+</div>

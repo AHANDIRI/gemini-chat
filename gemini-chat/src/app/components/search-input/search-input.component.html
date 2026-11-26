@@ -1,0 +1,14 @@
+<div class="search-box">
+  <input
+    type="text"
+    [placeholder]="placeholder()"
+    [ngModel]="query()"
+    (ngModelChange)="onInput($event)"
+    aria-label="Recherche"
+  />
+  @if (query()) {
+    <button type="button" class="clear-btn" (click)="clear()" title="Effacer la recherche">
+      ✕
+    </button>
+  }
+</div>

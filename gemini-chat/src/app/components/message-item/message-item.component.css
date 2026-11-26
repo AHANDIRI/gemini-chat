@@ -1,0 +1,48 @@
+.message-row {
+  padding: 12px 16px;
+  border-bottom: 1px solid #ddd;
+  background-color: #fff;
+}
+
+.message-row.model-message {
+  background-color: #f3f3f3;
+}
+
+.message-container {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.message-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.sender-name {
+  font-weight: bold;
+}
+
+.message-time {
+  font-size: 12px;
+  color: #666;
+}
+
+.btn-edit {
+  margin-left: auto;
+  font-size: 12px;
+  padding: 2px 8px;
+}
+
+.edit-box {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.edit-actions {
+  display: flex;
+  gap: 8px;
+}
