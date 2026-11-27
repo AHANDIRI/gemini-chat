@@ -1,0 +1,104 @@
+<div class="conversation-page-container">
+  @if (!conversation()) {
+    <div class="not-found-card">
+      <h2>Conversation introuvable</h2>
+      <p>Cette conversation n'existe pas ou a été supprimée.</p>
+      <a routerLink="/conversations" class="btn-back-home">
+        ← Retour aux conversations
+      </a>
+    </div>
+  } @else {
+    <!-- Top conversation bar -->
+    <div class="conv-top-bar">
+      <div class="conv-nav-left">
+        <a routerLink="/conversations" class="btn-back" title="Retour aux conversations">
+          ←
+        </a>
+        <div class="conv-heading">
+          <h2 class="conv-title">{{ conversation()?.title }}</h2>
+          <span class="conv-meta">
+            {{ conversation()?.messages?.length || 0 }} message(s)
+          </span>
+        </div>
+      </div>
+
+      <div class="conv-search-box">
+        <app-search-input
+          (search)="onInternalSearch($event)"
+        ></app-search-input>
+      </div>
+    </div>
+
+    <!-- Notice if internal search is active -->
+    @if (internalSearch()) {
+      <div class="search-active-notice">
+        Filtre actif : {{ displayedMessages().length }} message(s) trouvé(s) pour « {{ internalSearch() }} »
+      </div>
+    }
+
+    <!-- Messages area -->
+    <div class="messages-container" #messagesContainer>
+      @if (conversation()?.messages?.length === 0) {
+        <div class="conversation-empty">
+          <h3>Comment puis-je vous aider aujourd'hui ?</h3>
+          <p>Posez n'importe quelle question pour démarrer la discussion.</p>
+        </div>
+      }
+
+      @for (msg of displayedMessages(); track msg.id; let i = $index) {
+        <app-message-item
+          [message]="msg"
+          [index]="i"
+          [canEdit]="!isLoading()"
+          (edit)="onEditMessage($event)"
+        ></app-message-item>
+      }
+
+      @if (isLoading()) {
+        <div class="loading-row">
+          <div class="loading-container">
+            <div class="loading-bubble">
+              <span class="loading-label">Gemini réfléchit...</span>
+            </div>
+          </div>
+        </div>
+      }
+
+      @if (errorMessage()) {
+        <div class="error-banner" role="alert">
+          <div class="error-content">
+            <div class="error-text"><strong>Erreur :</strong> {{ errorMessage() }}</div>
+            <div class="error-actions">
+              <button type="button" class="btn-retry" (click)="retryLastMessage()">
+                Réessayer
+              </button>
+              @if (userService.model() !== 'gemini-3-flash') {
+                <button type="button" class="btn-switch-model" (click)="switchToModel('gemini-3-flash')">
+                  Essayer avec gemini-3-flash
+                </button>
+              }
+              <button type="button" class="btn-config-key" (click)="openSettings()">
+                Changer de modèle / clé API
+              </button>
+            </div>
+          </div>
+        </div>
+      }
+    </div>
+
+    <!-- Bottom input form -->
+    <div class="input-container">
+      <div class="input-inner">
+        <app-message-input
+          [disabled]="isLoading()"
+          (send)="onSendMessage($event)"
+        ></app-message-input>
+      </div>
+    </div>
+  }
+
+  <app-api-key-modal
+    [isOpen]="showApiKeyModal()"
+    (close)="closeSettings()"
+  ></app-api-key-modal>
+</div>

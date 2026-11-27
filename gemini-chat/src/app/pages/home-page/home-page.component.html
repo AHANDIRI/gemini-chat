@@ -1,0 +1,58 @@
+<div class="home-container">
+  <div class="hero-card">
+    <h1 class="hero-title">Bienvenue sur Gemini Chat</h1>
+    <p class="hero-subtitle">
+      Votre interface de dialogue avec le modèle d'intelligence artificielle Gemini de Google,
+      conçue en Angular 22 avec des composants modernes et des signaux.
+    </p>
+
+    @if (userService.isLoggedIn()) {
+      <div class="logged-banner">
+        <p class="welcome-back">
+          Connecté en tant que <strong>{{ userService.currentUser() }}</strong>
+        </p>
+        <div class="actions-row">
+          <button type="button" class="btn-primary" (click)="goToConversations()">
+            Accéder à mes conversations →
+          </button>
+        </div>
+      </div>
+    }
+
+    <div class="form-wrapper">
+      <h2 class="form-heading">
+        {{ userService.isLoggedIn() ? 'Changer de nom d\'utilisateur' : 'Identifiez-vous pour commencer' }}
+      </h2>
+
+      <form (ngSubmit)="onSubmit()" class="user-form">
+        <div class="form-group">
+          <label for="username">Nom d'utilisateur :</label>
+          <input
+            id="username"
+            name="username"
+            type="text"
+            class="input-field"
+            [class.input-error]="errorMessage()"
+            [ngModel]="usernameInput()"
+            (ngModelChange)="usernameInput.set($event)"
+            maxlength="30"
+            required
+            autocomplete="off"
+          />
+          <div class="hint-text">Obligatoire, entre 2 et 30 caractères.</div>
+        </div>
+
+        @if (errorMessage()) {
+          <div class="error-alert" role="alert">
+            {{ errorMessage() }}
+          </div>
+        }
+
+        <button type="submit" class="btn-submit">
+          {{ userService.isLoggedIn() ? 'Changer d\'utilisateur' : 'Commencer l\'expérience' }}
+        </button>
+      </form>
+    </div>
+
+  </div>
+</div>

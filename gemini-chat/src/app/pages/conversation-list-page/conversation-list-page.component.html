@@ -1,0 +1,72 @@
+<div class="list-page-container">
+  <div class="page-header">
+    <div class="header-main">
+      <h1 class="page-title">Conversations</h1>
+      <p class="page-subtitle">
+        Conversations de <strong>{{ userService.currentUser() }}</strong>
+      </p>
+    </div>
+
+    <div class="header-actions">
+      <button type="button" class="btn-primary-action" (click)="toggleCreateForm()">
+        + Nouvelle conversation
+      </button>
+    </div>
+  </div>
+
+  @if (statusMessage()) {
+    <div class="status-banner">
+      {{ statusMessage() }}
+    </div>
+  }
+
+  @if (showCreateForm()) {
+    <div class="create-form-card">
+      <h3>Démarrer une nouvelle discussion</h3>
+      <div class="create-row">
+        <input
+          type="text"
+          class="create-input"
+          [ngModel]="newConvTitle()"
+          (ngModelChange)="newConvTitle.set($event)"
+          (keydown.enter)="createConversation()"
+          autofocus
+        />
+        <button type="button" class="btn-confirm" (click)="createConversation()">Créer</button>
+        <button type="button" class="btn-cancel" (click)="toggleCreateForm()">Annuler</button>
+      </div>
+    </div>
+  }
+
+  <div class="search-section">
+    <app-search-input
+      (search)="onSearch($event)"
+    ></app-search-input>
+  </div>
+
+  <div class="conversations-grid">
+    @if (filteredConversations().length > 0) {
+      @for (conv of filteredConversations(); track conv.id) {
+        <app-conversation-card
+          [conversation]="conv"
+          (select)="openConversation($event)"
+          (rename)="onRename($event)"
+          (delete)="onDelete($event)"
+        ></app-conversation-card>
+      }
+    } @else {
+      <div class="empty-state">
+        @if (searchQuery()) {
+          <h3>Aucun résultat trouvé</h3>
+          <p>Aucune conversation ni message ne contient « <em>{{ searchQuery() }}</em> ».</p>
+        } @else {
+          <h3>Aucune conversation pour l'instant</h3>
+          <p>Créez votre première conversation pour commencer à dialoguer avec Gemini !</p>
+          <button type="button" class="btn-create-first" (click)="toggleCreateForm()">
+            Créer une conversation
+          </button>
+        }
+      </div>
+    }
+  </div>
+</div>

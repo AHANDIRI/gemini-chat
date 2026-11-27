@@ -1,0 +1,81 @@
+.list-page-container {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 20px 16px;
+}
+
+.page-header,
+.header-actions,
+.create-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.page-title {
+  margin: 0;
+  font-size: 22px;
+}
+
+.page-subtitle {
+  margin: 4px 0 0;
+  color: #555;
+}
+
+.btn-primary-action,
+.btn-confirm,
+.btn-create-first {
+  background-color: #0066cc;
+  border-color: #0055aa;
+  color: #fff;
+}
+
+.btn-primary-action:hover,
+.btn-confirm:hover,
+.btn-create-first:hover {
+  background-color: #0055aa;
+}
+
+.create-form-card {
+  background: #fff;
+  border: 1px solid #ccc;
+  padding: 14px;
+  margin: 14px 0;
+}
+
+.create-form-card h3 {
+  margin: 0 0 10px;
+  font-size: 15px;
+}
+
+.create-input {
+  flex: 1;
+}
+
+.search-section {
+  margin-top: 14px;
+}
+
+.conversations-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 30px 15px;
+  background: #fff;
+  border: 1px solid #ccc;
+  color: #666;
+}
+
+.status-banner {
+  background: #eef6ff;
+  border: 1px solid #99c2ff;
+  padding: 8px 12px;
+  margin-top: 12px;
+}
